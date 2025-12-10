@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Memory Game</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .card-inner{ transition: transform 0.4s; transform-style: preserve-3d; }
+    .flipped .card-inner{ transform: rotateY(180deg); }
+    .card-front, .card-back{ backface-visibility: hidden; position: absolute; inset:0; display:flex; align-items:center; justify-content:center; border-radius:0.5rem; }
+    .card-back{ transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  <nav class="bg-gray-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-blue-500">MyApp</h1>
+      <div class="space-x-6">
+        <a href="index.html" class="text-white hover:text-blue-400 transition">Home</a>
+        <a href="LoginWithTailwind.html" class="text-white hover:text-blue-400 transition">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex items-center justify-center py-12 px-4">
+    <div class="bg-black p-8 rounded-lg shadow-2xl w-full max-w-2xl text-center">
+      <h2 class="text-3xl font-bold mb-4">Memory — Match Pairs</h2>
+      <p class="text-gray-300 mb-6">Flip cards and find matching pairs. Try to clear the board!</p>
+
+      <div class="grid grid-cols-4 gap-4 mb-6" id="grid"></div>
+
+      <div class="flex justify-center gap-4">
+        <button id="resetBtn" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">New Game</button>
+        <a href="index.html" class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded">Back Home</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const symbols = ['🍎','🍌','🍇','🍒','🍉','🍓','🍍','🥝'];
+    let deck = [];
+    let first = null;
+    let second = null;
+    let lock = false;
+    let matches = 0;
+    const grid = document.getElementById('grid');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function buildDeck(){
+      deck = [...symbols, ...symbols].map((s,i)=>({id:i, sym:s, matched:false}));
+      deck.sort(()=>Math.random()-0.5);
+    }
+
+    function render(){
+      grid.innerHTML = '';
+      deck.forEach((card, idx)=>{
+        const wrapper = document.createElement('div');
+        wrapper.className = 'relative bg-gray-800 h-24 rounded-lg cursor-pointer';
+        wrapper.dataset.idx = idx;
+
+        const inner = document.createElement('div');
+        inner.className = 'card-inner relative w-full h-full';
+
+        const front = document.createElement('div');
+        front.className = 'card-front bg-gray-800 text-2xl text-white rounded-lg';
+        front.textContent = '';
+
+        const back = document.createElement('div');
+        back.className = 'card-back bg-blue-600 text-2xl rounded-lg';
+        back.textContent = card.sym;
+
+        inner.appendChild(front);
+        inner.appendChild(back);
+        wrapper.appendChild(inner);
+
+        wrapper.onclick = () => flipCard(idx, wrapper);
+        grid.appendChild(wrapper);
+      });
+    }
+
+    function flipCard(idx, el){
+      if(lock) return;
+      const card = deck[idx];
+      if(card.matched) return;
+      if(first && first.idx === idx) return;
+
+      el.classList.add('flipped');
+      if(!first){ first = {idx, card, el}; return; }
+      second = {idx, card, el};
+      lock = true;
+
+      if(first.card.sym === second.card.sym){
+        first.card.matched = true; second.card.matched = true;
+        matches +=1;
+        setTimeout(()=>{
+          first.el.classList.add('opacity-60');
+          second.el.classList.add('opacity-60');
+          resetSelection();
+          if(matches === symbols.length) setTimeout(()=>alert('You matched all pairs!'),200);
+        }, 400);
+      } else {
+        setTimeout(()=>{
+          first.el.classList.remove('flipped');
+          second.el.classList.remove('flipped');
+          resetSelection();
+        }, 800);
+      }
+    }
+
+    function resetSelection(){ first=null; second=null; lock=false; }
+
+    function newGame(){
+      matches = 0; lock=false; first=null; second=null;
+      buildDeck(); render();
+    }
+
+    resetBtn.addEventListener('click', newGame);
+    newGame();
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tic Tac Toe</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  <nav class="bg-gray-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-blue-500">MyApp</h1>
+      <div class="space-x-6">
+        <a href="index.html" class="text-white hover:text-blue-400 transition">Home</a>
+        <a href="LoginWithTailwind.html" class="text-white hover:text-blue-400 transition">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex items-center justify-center py-12 px-4">
+    <div class="bg-black p-8 rounded-lg shadow-2xl w-full max-w-md text-center">
+      <h2 class="text-3xl font-bold mb-4">Tic‑Tac‑Toe</h2>
+      <p class="text-gray-300 mb-4">Choose mode then click a cell to make your move.</p>
+
+      <div class="flex items-center justify-center gap-4 mb-6">
+        <button id="modeCpu" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded font-semibold">Play vs Computer</button>
+        <button id="modePvp" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded font-semibold">Play with Friend</button>
+      </div>
+
+      <div id="board" class="grid grid-cols-3 gap-3 mb-6">
+        <!-- 9 cells inserted by JS -->
+      </div>
+
+      <div id="status" class="text-gray-300 mb-4">Your turn</div>
+
+      <div class="flex justify-center gap-4">
+        <button id="newBtn" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">New Game</button>
+        <a href="index.html" class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded">Back Home</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const boardEl = document.getElementById('board');
+    const statusEl = document.getElementById('status');
+    const modeCpuBtn = document.getElementById('modeCpu');
+    const modePvpBtn = document.getElementById('modePvp');
+    const newBtn = document.getElementById('newBtn');
+
+    let board = Array(9).fill('');
+    const HUMAN = 'X';
+    const CPU = 'O';
+    let currentPlayer = HUMAN; // 'X' or 'O'
+    let mode = 'cpu'; // 'cpu' or 'pvp'
+    let gameOver = false;
+
+    function createBoard(){
+      boardEl.innerHTML = '';
+      for(let i=0;i<9;i++){
+        const cell = document.createElement('button');
+        cell.className = 'bg-gray-800 h-20 text-4xl font-bold rounded focus:outline-none';
+        cell.dataset.index = i;
+        cell.onclick = () => handleCellClick(i);
+        cell.textContent = board[i];
+        boardEl.appendChild(cell);
+      }
+    }
+
+    function handleCellClick(i){
+      if(gameOver || board[i]) return;
+
+      if(mode === 'pvp'){
+        // Local 2-player: alternate turns between X and O
+        board[i] = currentPlayer;
+        createBoard();
+        if(checkWinner(board, currentPlayer)) return endGame(currentPlayer + ' wins!');
+        if(board.every(c=>c)) return endGame('Tie!');
+        // switch player
+        currentPlayer = (currentPlayer === HUMAN) ? CPU : HUMAN;
+        statusEl.textContent = `${currentPlayer}'s turn`;
+        return;
+      }
+
+      // mode === 'cpu'
+      // Human always plays X
+      if(currentPlayer !== HUMAN) return; // not player's turn
+      board[i] = HUMAN;
+      createBoard();
+      if(checkWinner(board, HUMAN)) return endGame('You win!');
+      if(board.every(c=>c)) return endGame('Tie!');
+
+      // CPU move (simple random)
+      setTimeout(()=>{
+        cpuMove();
+        if(checkWinner(board, CPU)) return endGame('Computer wins!');
+        if(board.every(c=>c)) return endGame('Tie!');
+      }, 300);
+    }
+
+    function cpuMove(){
+      const empty = board.map((v,i)=>v?null:i).filter(v=>v!==null);
+      if(empty.length===0) return;
+      const idx = empty[Math.floor(Math.random()*empty.length)];
+      board[idx]=CPU;
+      createBoard();
+    }
+
+    function checkWinner(b, player){
+      const lines = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+      ];
+      return lines.some(([a,b1,c])=> b[a]===player && b[b1]===player && b[c]===player);
+    }
+
+    function endGame(msg){
+      gameOver = true;
+      statusEl.textContent = msg;
+      // Show an alert when a player wins
+      if (msg && msg.toLowerCase().includes('wins')) {
+        alert('Game is over');
+      }
+    }
+
+    function resetGame(){
+      board = Array(9).fill('');
+      currentPlayer = HUMAN;
+      gameOver = false;
+      statusEl.textContent = (mode === 'pvp') ? `${currentPlayer}'s turn` : 'Your turn';
+      createBoard();
+    }
+
+    // mode controls
+    modeCpuBtn.addEventListener('click', ()=>{
+      mode = 'cpu';
+      modeCpuBtn.classList.add('ring-2','ring-blue-400');
+      modePvpBtn.classList.remove('ring-2','ring-green-400');
+      resetGame();
+    });
+    modePvpBtn.addEventListener('click', ()=>{
+      mode = 'pvp';
+      modePvpBtn.classList.add('ring-2','ring-green-400');
+      modeCpuBtn.classList.remove('ring-2','ring-blue-400');
+      resetGame();
+    });
+
+    newBtn.addEventListener('click', resetGame);
+
+    // initialize defaults
+    modeCpuBtn.classList.add('ring-2','ring-blue-400');
+    resetGame();
+  </script>
+</body>
+</html>

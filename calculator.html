@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900">
+    <!-- Navigation Bar -->
+    <nav class="bg-gray-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-500">MyApp</h1>
+            <div class="space-x-6">
+                <a href="index.html" class="text-white hover:text-blue-400 transition">Home</a>
+                <a href="LoginWithTailwind.html" class="text-white hover:text-blue-400 transition">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex justify-center items-center min-h-screen bg-gray-900 py-12 px-4">
+        <div class="bg-black p-8 rounded-lg shadow-2xl w-full max-w-sm">
+            <h2 class="text-3xl text-white font-bold mb-8 text-center">Calculator</h2>
+            
+            <!-- Display -->
+            <div class="bg-gray-800 rounded-lg p-4 mb-6">
+                <input 
+                    type="text" 
+                    id="display" 
+                    class="w-full bg-gray-700 text-white text-right text-4xl p-4 rounded-lg focus:outline-none border-2 border-gray-600"
+                    value="0"
+                    readonly
+                />
+            </div>
+
+            <!-- Calculator Buttons -->
+            <div class="grid grid-cols-4 gap-3">
+                <!-- Row 1 -->
+                <button onclick="clearDisplay()" class="col-span-2 bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-lg text-lg transition">AC</button>
+                <button onclick="appendOperator('/')" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 rounded-lg text-lg transition">÷</button>
+                <button onclick="appendOperator('*')" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 rounded-lg text-lg transition">×</button>
+
+                <!-- Row 2 -->
+                <button onclick="appendNumber('7')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-4 rounded-lg text-lg transition">7</button>
+                <button onclick="appendNumber('8')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-4 rounded-lg text-lg transition">8</button>
+                <button onclick="appendNumber('9')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-4 rounded-lg text-lg transition">9</button>
+                <button onclick="appendOperator('-')" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 rounded-lg text-lg transition">−</button>
+
+                <!-- Row 3 -->
+                <button onclick="appendNumber('4')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-4 rounded-lg text-lg transition">4</button>
+                <button onclick="appendNumber('5')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-4 rounded-lg text-lg transition">5</button>
+                <button onclick="appendNumber('6')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-4 rounded-lg text-lg transition">6</button>
+                <button onclick="appendOperator('+')" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 rounded-lg text-lg transition">+</button>
+
+                <!-- Row 4 -->
+                <button onclick="appendNumber('1')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-4 rounded-lg text-lg transition">1</button>
+                <button onclick="appendNumber('2')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-4 rounded-lg text-lg transition">2</button>
+                <button onclick="appendNumber('3')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-4 rounded-lg text-lg transition">3</button>
+                <button onclick="deleteLast()" class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-4 rounded-lg text-lg transition">DEL</button>
+
+                <!-- Row 5 -->
+                <button onclick="appendNumber('0')" class="col-span-2 bg-gray-700 hover:bg-gray-600 text-white font-bold py-4 rounded-lg text-lg transition">0</button>
+                <button onclick="appendNumber('.')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-4 rounded-lg text-lg transition">.</button>
+                <button onclick="calculate()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-lg text-lg transition">=</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+        let currentValue = '0';
+        let previousValue = '';
+        let operator = '';
+        let shouldResetDisplay = false;
+
+        function appendNumber(num) {
+            if (shouldResetDisplay) {
+                currentValue = num;
+                shouldResetDisplay = false;
+            } else {
+                if (currentValue === '0' && num !== '.') {
+                    currentValue = num;
+                } else if (num === '.' && currentValue.includes('.')) {
+                    return;
+                } else {
+                    currentValue += num;
+                }
+            }
+            updateDisplay();
+        }
+
+        function appendOperator(op) {
+            if (operator && !shouldResetDisplay) {
+                calculate();
+            }
+            previousValue = currentValue;
+            operator = op;
+            shouldResetDisplay = true;
+            currentValue = '';
+            updateDisplay();
+        }
+
+        function calculate() {
+            if (!operator || shouldResetDisplay) return;
+            
+            let result;
+            const prev = parseFloat(previousValue);
+            const current = parseFloat(currentValue);
+
+            switch(operator) {
+                case '+':
+                    result = prev + current;
+                    break;
+                case '-':
+                    result = prev - current;
+                    break;
+                case '*':
+                    result = prev * current;
+                    break;
+                case '/':
+                    result = current !== 0 ? prev / current : 'Error';
+                    break;
+                default:
+                    return;
+            }
+
+            currentValue = result.toString();
+            operator = '';
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+            currentValue = '0';
+            previousValue = '';
+            operator = '';
+            shouldResetDisplay = false;
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            if (currentValue.length > 1) {
+                currentValue = currentValue.slice(0, -1);
+            } else {
+                currentValue = '0';
+            }
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            if (operator) {
+                display.value = previousValue + ' ' + operator + ' ' + currentValue;
+            } else {
+                display.value = currentValue;
+            }
+        }
+    </script>
+</body>
+</html>

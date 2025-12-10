@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rock Paper Scissors</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  <nav class="bg-gray-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-blue-500">MyApp</h1>
+      <div class="space-x-6">
+        <a href="index.html" class="text-white hover:text-blue-400 transition">Home</a>
+        <a href="LoginWithTailwind.html" class="text-white hover:text-blue-400 transition">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex items-center justify-center py-12 px-4">
+    <div class="bg-black p-8 rounded-lg shadow-2xl w-full max-w-lg text-center">
+      <h2 class="text-3xl font-bold mb-4">Rock • Paper • Scissors</h2>
+      <p class="text-gray-300 mb-6">Play against the computer. First to win increments your score.</p>
+
+      <div class="flex items-center justify-center gap-6 mb-6">
+        <div class="text-center">
+          <div class="text-gray-400">You</div>
+          <div id="playerScore" class="text-2xl font-bold">0</div>
+        </div>
+        <div class="text-xl text-gray-400">vs</div>
+        <div class="text-center">
+          <div class="text-gray-400">Computer</div>
+          <div id="compScore" class="text-2xl font-bold">0</div>
+        </div>
+      </div>
+
+      <div id="result" class="text-xl text-gray-300 mb-4">Make your move</div>
+
+      <div class="flex items-center justify-center gap-4 mb-6">
+        <button onclick="play('rock')" class="bg-gray-700 hover:bg-gray-600 px-6 py-3 rounded font-semibold">🪨 Rock</button>
+        <button onclick="play('paper')" class="bg-gray-700 hover:bg-gray-600 px-6 py-3 rounded font-semibold">📄 Paper</button>
+        <button onclick="play('scissors')" class="bg-gray-700 hover:bg-gray-600 px-6 py-3 rounded font-semibold">✂️ Scissors</button>
+      </div>
+
+      <div class="flex justify-center gap-4">
+        <button onclick="resetScores()" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded">Reset</button>
+        <a href="index.html" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">Back Home</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const choices = ['rock','paper','scissors'];
+    let playerScore = parseInt(localStorage.getItem('rps_player')||'0',10);
+    let compScore = parseInt(localStorage.getItem('rps_comp')||'0',10);
+    const playerScoreEl = document.getElementById('playerScore');
+    const compScoreEl = document.getElementById('compScore');
+    const resultEl = document.getElementById('result');
+
+    playerScoreEl.textContent = playerScore;
+    compScoreEl.textContent = compScore;
+
+    function play(playerChoice){
+      const compChoice = choices[Math.floor(Math.random()*choices.length)];
+      const outcome = decide(playerChoice, compChoice);
+      if(outcome === 'win'){
+        playerScore++;
+        resultEl.textContent = `You chose ${playerChoice}. Computer chose ${compChoice}. You win!`;
+      } else if(outcome === 'lose'){
+        compScore++;
+        resultEl.textContent = `You chose ${playerChoice}. Computer chose ${compChoice}. You lose!`;
+      } else {
+        resultEl.textContent = `You chose ${playerChoice}. Computer chose ${compChoice}. It's a tie.`;
+      }
+      playerScoreEl.textContent = playerScore;
+      compScoreEl.textContent = compScore;
+      localStorage.setItem('rps_player', playerScore);
+      localStorage.setItem('rps_comp', compScore);
+    }
+
+    function decide(p,c){
+      if(p===c) return 'tie';
+      if((p==='rock' && c==='scissors')||(p==='paper' && c==='rock')||(p==='scissors' && c==='paper')) return 'win';
+      return 'lose';
+    }
+
+    function resetScores(){
+      playerScore=0; compScore=0;
+      playerScoreEl.textContent = 0; compScoreEl.textContent = 0;
+      localStorage.removeItem('rps_player'); localStorage.removeItem('rps_comp');
+      resultEl.textContent = 'Scores reset. Make your move.';
+    }
+  </script>
+</body>
+</html>

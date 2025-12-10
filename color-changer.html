@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Changer</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gray-900 transition-colors duration-300" id="pageBody">
+  <!-- Navigation Bar -->
+  <nav class="bg-gray-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-blue-500">MyApp</h1>
+      <div class="space-x-6">
+        <a href="index.html" class="text-white hover:text-blue-400 transition">Home</a>
+        <a href="LoginWithTailwind.html" class="text-white hover:text-blue-400 transition">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="flex flex-col items-center justify-center min-h-[80vh] px-4">
+    <div class="bg-black p-8 rounded-lg shadow-2xl w-full max-w-md text-center">
+      <h2 class="text-3xl text-white font-bold mb-6">Random Background Color</h2>
+      <p class="text-gray-300 mb-6">Click the button to change the page background to a random color.</p>
+      <div class="mb-6">
+        <button id="changeBtn" class="bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-md font-semibold transition">Change Color</button>
+      </div>
+      <div class="text-gray-400">Current Color: <span id="colorCode">#111827</span></div>
+    </div>
+  </div>
+
+  <script>
+    const body = document.getElementById('pageBody');
+    const btn = document.getElementById('changeBtn');
+    const codeEl = document.getElementById('colorCode');
+
+    function randomHex() {
+      return '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');
+    }
+
+    function setRandomColor() {
+      const c = randomHex();
+      body.style.backgroundColor = c;
+      codeEl.textContent = c.toUpperCase();
+    }
+
+    btn.addEventListener('click', setRandomColor);
+  </script>
+</body>
+</html>

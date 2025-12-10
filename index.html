@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white">
+    <script>
+        // Protect the home page: redirect to login if not authenticated
+        (function() {
+            try {
+                const current = localStorage.getItem('currentUser');
+                if (!current) {
+                    // redirect to login page
+                    window.location.href = 'LoginWithTailwind.html';
+                }
+            } catch (e) {
+                // if any error accessing storage, redirect to login as safe fallback
+                window.location.href = 'LoginWithTailwind.html';
+            }
+        })();
+    </script>
+    <!-- Navigation Bar -->
+    <nav class="bg-gray-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-500">MyApp</h1>
+            <div class="space-x-6 flex items-center">
+                <a href="index.html" class="hover:text-blue-400 transition">Home</a>
+                <div id="authArea" class="flex items-center gap-4">
+                    <a href="LoginWithTailwind.html" id="loginLink" class="hover:text-blue-400 transition">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-gray-900 to-gray-800 py-20">
+        <div class="text-center max-w-2xl px-6 mx-auto mb-16">
+            <h1 class="text-5xl font-bold mb-6">Welcome to MyApp</h1>
+            <p class="text-xl text-gray-300 mb-8">Your awesome application starts here. Build something amazing today.</p>
+            <div class="space-x-4">
+                <a href="LoginWithTailwind.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white py-3 px-8 rounded-md transition font-semibold">
+                    Get Started
+                </a>
+            </div>
+        </div>
+
+        <!-- Features/Apps Section -->
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">Our Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Calculator Card -->
+                <a href="calculator.html" class="bg-black p-8 rounded-lg shadow-lg hover:shadow-2xl hover:scale-105 transition transform">
+                    <div class="text-5xl mb-4">🧮</div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Calculator</h3>
+                    <p class="text-gray-300 mb-4">A powerful calculator for all your mathematical needs. Perfect for quick calculations and complex operations.</p>
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-md transition font-semibold">
+                        Open Calculator
+                    </button>
+                </a>
+
+                <!-- Todo List Card -->
+                <a href="todolist.html" class="bg-black p-8 rounded-lg shadow-lg hover:shadow-2xl hover:scale-105 transition transform">
+                    <div class="text-5xl mb-4">✓</div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Todo List</h3>
+                    <p class="text-gray-300 mb-4">Manage your tasks efficiently. Keep track of what needs to be done and mark items as completed.</p>
+                    <button class="bg-green-600 hover:bg-green-700 text-white py-2 px-6 rounded-md transition font-semibold">
+                        Open Todo List
+                    </button>
+                </a>
+
+                <!-- Color Changer Card -->
+                <a href="color-changer.html" class="bg-black p-8 rounded-lg shadow-lg hover:shadow-2xl hover:scale-105 transition transform">
+                    <div class="text-5xl mb-4">🎨</div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Color Changer</h3>
+                    <p class="text-gray-300 mb-4">Click a button to change the page background to a random color. Fun and useful for quick palette tests.</p>
+                    <button class="bg-purple-600 hover:bg-purple-700 text-white py-2 px-6 rounded-md transition font-semibold">
+                        Open Color Changer
+                    </button>
+                </a>
+                
+                <!-- Games Card: Rock Paper Scissors -->
+                <a href="rps.html" class="bg-black p-8 rounded-lg shadow-lg hover:shadow-2xl hover:scale-105 transition transform">
+                    <div class="text-5xl mb-4">✊📄✌️</div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Rock Paper Scissors</h3>
+                    <p class="text-gray-300 mb-4">Quick fun: play against the computer and track wins.</p>
+                    <button class="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-6 rounded-md transition font-semibold">
+                        Play RPS
+                    </button>
+                </a>
+
+                <!-- Games Card: Tic Tac Toe -->
+                <a href="tictactoe.html" class="bg-black p-8 rounded-lg shadow-lg hover:shadow-2xl hover:scale-105 transition transform">
+                    <div class="text-5xl mb-4">🔲❌⭕</div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Tic‑Tac‑Toe</h3>
+                    <p class="text-gray-300 mb-4">Classic 3×3 game vs a simple CPU.</p>
+                    <button class="bg-yellow-600 hover:bg-yellow-700 text-white py-2 px-6 rounded-md transition font-semibold">
+                        Play Tic‑Tac‑Toe
+                    </button>
+                </a>
+
+                <!-- Games Card: Memory -->
+                <a href="memory.html" class="bg-black p-8 rounded-lg shadow-lg hover:shadow-2xl hover:scale-105 transition transform">
+                    <div class="text-5xl mb-4">🧠</div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Memory Game</h3>
+                    <p class="text-gray-300 mb-4">Flip cards to find matching pairs. Test your memory!</p>
+                    <button class="bg-pink-600 hover:bg-pink-700 text-white py-2 px-6 rounded-md transition font-semibold">
+                        Play Memory
+                    </button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-center py-6">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="text-white font-semibold">Niraj Kumar</p>
+            <p class="text-gray-400 text-sm mb-2">Fullstack Engineer</p>
+            <p class="text-gray-400">&copy; 2025 MyApp. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        // Show user name and logout if logged in
+        function renderAuthArea() {
+            const authArea = document.getElementById('authArea');
+            const current = JSON.parse(localStorage.getItem('currentUser'));
+            if (current && current.email) {
+                authArea.innerHTML = `
+                    <span class="text-gray-200">Hello, ${escapeHtml(current.name || current.email)}</span>
+                    <button id="logoutBtn" class="bg-red-600 hover:bg-red-700 text-white py-1 px-3 rounded">Logout</button>
+                `;
+                document.getElementById('logoutBtn').addEventListener('click', logout);
+            } else {
+                authArea.innerHTML = `<a href="LoginWithTailwind.html" id="loginLink" class="hover:text-blue-400 transition">Login</a>`;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            // Optionally redirect to login page
+            window.location.href = 'LoginWithTailwind.html';
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, function (s) {
+                return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', renderAuthArea);
+    </script>
+</body>
+</html>
